@@ -1,0 +1,14 @@
+schemaVersion: 1
+name: ollama-client
+kind: ruby-gem
+stack:
+  - ruby
+commands:
+  test:
+    - ['bundle', 'exec', 'rspec']
+  lint:
+    - ['bundle', 'exec', 'rubocop']
+  build:
+    - ['gem', 'build', 'ollama-client.gemspec']
+release:
+  channel: rubygems

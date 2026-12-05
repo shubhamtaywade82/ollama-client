@@ -71,13 +71,15 @@ module LiveBranchSmokeChatExercises
     # num_predict must leave room for the model's thinking trace before the
     # constrained JSON: thinking models (qwen3 family) burned a 32-token budget
     # on <think> output and returned empty content (conformance CI finding).
-    opts = Ollama::Options.new(num_predict: 512, temperature: 0.1)
+    opts = Ollama::Options.new(num_predict: 1024, temperature: 0.1)
+    kwargs = @model.to_s.include?("qwen3") ? { think: false } : {}
     r = client.chat(
       model: @model,
       format: fmt,
       options: opts.to_h,
       keep_alive: "0",
-      messages: [{ role: "user", content: 'Return JSON only: {"k":"v"}' }]
+      messages: [{ role: "user", content: 'Return JSON only: {"k":"v"}' }],
+      **kwargs
     )
     raise "bad response" unless r.is_a?(Ollama::Response)
     raise "empty" if r.message.content.to_s.strip.empty?

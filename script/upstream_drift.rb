@@ -52,7 +52,7 @@ module UpstreamDrift
     ReportWriter.rewrite_pins(pins_path, results) if write_pins
 
     ReportWriter.print_summary(results)
-    drift ? 1 : 0
+    drift && !write_pins ? 1 : 0
   end
 
   def collect_results(repo, pins)
