@@ -1,0 +1,72 @@
+# CI Agent policy manifest for ollama-client.
+version: 1
+enabled: true
+
+project:
+  name: ollama-client
+  type: ruby-gem
+  monorepo: false
+
+toolchain:
+  adapter: auto
+  commands:
+    install: bundle install
+    verify:
+      - bundle exec rspec
+      - bundle exec rubocop
+    lint: bundle exec rubocop
+
+modes:
+  review:
+    enabled: true
+    autonomy: comment
+    maxChunks: 6
+    maxInputTokens: 30000
+    skipLabel: no-ai-review
+    requireGreenChecks: true
+    selfChecks:
+      - advisory review (Ollama Cloud)
+  fix:
+    enabled: true
+    autonomy: draft-pr
+    optInLabel: nemesis:autofix
+    maxAttempts: 2
+    maxFiles: 5
+    maxFileBytes: 60000
+    minConfidence: medium
+  scan:
+    enabled: true
+    schedule: weekly
+    autonomy: issue
+
+policy:
+  autoMerge: false
+  requireHumanApproval: true
+  allowPaths:
+    - lib/**
+    - spec/**
+  denyPaths:
+    - .github/**
+    - "**/*.lock"
+    - "**/Gemfile.lock"
+    - "**/.env*"
+    - "**/*secret*"
+    - "**/credentials*"
+
+dataPolicy:
+  classification: public
+  sendSourceToCloud: true
+  redactPaths:
+    - "**/.env*"
+    - "**/*secret*"
+    - "**/credentials*"
+
+llm:
+  provider: ollama-cloud
+  hostEnv: OLLAMA_HOST
+  apiKeyEnv: OLLAMA_API_KEY
+  modelEnv: OLLAMA_MODEL
+
+audit:
+  format: jsonl
+  uploadArtifact: true
