@@ -5,23 +5,23 @@
     {
       "id": "api-md",
       "path": "docs/api.md",
-      "pinned_sha": "efe43c5561047d8baf8c862730b2151249d51fd5",
-      "pinned_at": "2026-11-05",
-      "pinned_commit": "model: add multimodal embeddings (#18820)"
+      "pinned_sha": "83931ae4ee5d076569667582edf7fc2d53491623",
+      "pinned_at": "2026-12-14",
+      "pinned_commit": "ux: show multiple licenses (#20106)"
     },
     {
       "id": "openapi",
       "path": "docs/openapi.yaml",
-      "pinned_sha": "f067033f9126993b6172bdfffa71a74ad693fda4",
-      "pinned_at": "2026-11-05",
-      "pinned_commit": "mlx: add LFM3 and d1 models (#19333)"
+      "pinned_sha": "bc494be5029457f3dc44d502e07ba9ac5cc7b60e",
+      "pinned_at": "2026-12-14",
+      "pinned_commit": "docs: add missing fields to ChatStreamEvent in openapi.yaml (#16218)"
     },
     {
       "id": "openai-compat",
       "path": "docs/api/openai-compatibility.mdx",
-      "pinned_sha": "f067033f9126993b6172bdfffa71a74ad693fda4",
-      "pinned_at": "2026-11-05",
-      "pinned_commit": "mlx: add LFM3 and d1 models (#19333)"
+      "pinned_sha": "5632619189ab493c70bd3f9435214b8788cc1c80",
+      "pinned_at": "2026-12-14",
+      "pinned_commit": "Map disabled thinking to the models lowest supported level (#19684)"
     }
   ]
 }
